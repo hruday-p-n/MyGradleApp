@@ -1,8 +1,8 @@
 pipeline {
-    agent any  // Use any available agent
+    agent any
 
     tools {
-        gradle 'Gradle'  // Must match the Gradle installation name in Jenkins
+        jdk 'JDK17'   // or JDK11 if that's what you have configured
     }
 
     stages {
@@ -14,20 +14,20 @@ pipeline {
 
         stage('Build') {
             steps {
-                sh 'gradle clean build'  // Build project
+                sh 'chmod +x gradlew'
+                sh './gradlew clean build'
             }
         }
 
         stage('Test') {
             steps {
-                sh 'gradle test'  // Run tests
+                sh './gradlew test'
             }
         }
 
         stage('Run Application') {
             steps {
-                // Run the generated JAR (adjust name if needed)
-                sh 'java -jar build/libs/MyMavenApp-1.0-SNAPSHOT.jar'
+                sh 'java -jar build/libs/*.jar'
             }
         }
     }
